@@ -1,0 +1,315 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,graphicx,caption}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{microtype}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\captionsetup{hypcap=false,font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{The near-critical one-arm limit on the diamond hierarchy}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For bond percolation on the diamond hierarchy, the probability that
+an endpoint of a uniform edge reaches an outer mark, multiplied by
+the critical one-arm normalization, converges at each positive
+parameter in the critical window. The limit is strictly positive and
+finite and admits an absolutely convergent matrix series.
+\end{abstract}
+
+\section{Introduction}\label{sec:s0}
+
+\leavevmode\phantomsection\label{def:d1}Let \(G_0\) consist of one edge with marked endpoints \(a,b\).
+\leavevmode\phantomsection\label{def:d2}At each step replace every edge by two internally disjoint paths
+of length two, retaining the marks. The resulting \(G_k\) has
+\(4^k\) edges and terminal distance \(2^k\).
+\leavevmode\phantomsection\label{def:d3}In Bernoulli bond percolation of parameter \(p\), sample an edge
+uniformly and independently of the configuration. Let \(A_k(p)\) be
+the probability that an endpoint of the sampled edge connects by an
+open path to \(a\) or \(b\). Paths of length zero are allowed.
+\leavevmode\phantomsection\label{def:d4}Put \(f(p)=2p^2-p^4\), write \(s\) for its unique interior fixed
+point and set \(\zeta=f'(s)\).
+
+Alves, Baldasso, Moreira and Teixeira~\cite{ABMT} give critical
+one-arm bounds and an off-critical transfer system in
+Theorem~7.1 and equation~(8.4). Their Theorem~9.1 gives the
+near-critical crossing limit. Equation~(12.1) asks for the one-arm
+limit, citing the finite-size scaling in Figure~3 of
+Levitan~\cite{Levitan}. The critical cluster scaling limit of
+Hambly and Kumagai~\cite{HK} and the critical mass matrix of
+Neroli~\cite[Example~2.22]{Neroli} concern the same diamond
+hierarchy. The transfer below uses two edge-attachment probabilities
+and the proof establishes the near-critical one-arm limit directly.
+
+The question appears as Problem~3 in Section~12 of \cite{ABMT}. After displaying the proposed limit, the authors write,
+\begin{quote}
+\lq\lq It would be interesting to prove this scaling limit both in the case of the diamond lattice and for other seed graphs.\rq\rq
+\end{quote}
+We consider the diamond with the edge sampled independently, whether or not it is open. All logarithms are natural.
+
+\begin{theorem}\label{thm:main}
+\leavevmode\phantomsection\label{def:d5}The limit
+\[
+ \alpha=-\lim_{k\to\infty}\frac{\log A_k(s)}{k\log 2}
+\]
+exists. \phantomsection\label{def:d6}For every \(\lambda>0\), there is an
+\(\eta(\lambda)\in(0,\infty)\) such that
+\[
+ \lim_{k\to\infty} 2^{\alpha k}A_k(s+\lambda\zeta^{-k})
+ =\eta(\lambda).
+\]
+\end{theorem}
+
+At depth $k$, the parameter in a copy of depth $j$ differs after coarse graining from the critical parameter by at most $\lambda\zeta^{j-k}$. Thus the perturbations of the critical transfer matrix are summable when counted back from the largest scale. We isolate one perturbation at a time, keeping their order in the product.
+
+\section{The transfer matrix}\label{sec:s2244}
+
+\leavevmode\phantomsection\label{def:d7}Let \(B_k(p)\) denote the probability that an endpoint of the sampled
+edge connects to \(a\). By symmetry the same probability applies to
+\(b\). \phantomsection\label{def:d8}Write \(x_k(p)=(A_k(p),B_k(p))^{\mathsf T}\) and
+\(u=(1,1)^{\mathsf T}\). Then \(x_0(p)=u\) for every \(p\in[0,1]\).
+
+\begin{lemma}\label{lem:transfer}
+\leavevmode\phantomsection\label{def:d9}The crossing probability of \(G_j\) is \(f^j(p)\), with \(f^0\) the
+identity. For every \(j\geq 0\),
+\[
+ x_{j+1}(p)=M(f^j(p))x_j(p),\qquad
+ M(q)=
+ \begin{pmatrix}
+      q & 1-q\\
+      q^3 & (1-q)(1+2q+3q^2)/2
+ \end{pmatrix}.
+\]
+\end{lemma}
+
+\begin{proof}
+View \(G_{j+1}\) as four edge-disjoint copies of \(G_j\)
+arranged as a diamond. Their crossing indicators are independent.
+The two series paths in parallel give the crossing recursion \(f\),
+starting from \(p\) in \(G_0\). The sampled edge lies uniformly in one
+copy and is uniform within that copy.
+
+For a given set of target marks, call a terminal of the sampled copy
+accessible if it reaches the target set outside the copy, including by
+a path of length zero. The edge reaches the target set if and only if
+it reaches an accessible terminal within that copy. On a simple
+path from the sampled endpoint to a target, any exterior segment
+starts at a terminal of the copy. If that segment returns to the copy
+and continues along a copy edge, it uses up the second terminal.
+To reach a target outside or on the boundary of the copy it would
+then have to visit a terminal again. Thus a simple path consists of
+an initial segment inside the copy and a final exterior segment,
+either of which may be empty. The accessible terminals are determined by
+the three other crossing indicators and are independent of the sampled
+copy's configuration. If there are two, one or zero accessible
+terminals, the respective conditional probabilities are
+\(A_j(p)\), \(B_j(p)\) and \(0\).
+
+\leavevmode\phantomsection\label{def:d10}Write \(q=f^j(p)\). For target set \(\{a,b\}\) the outer endpoint of
+the sampled copy is accessible, and its inner endpoint is accessible
+with probability \(q\) through the other copy on the same branch.
+For target \(\{a\}\), with probability \(1/2\) the sampled copy is
+incident to \(a\). In that case its inner endpoint is accessible
+exactly when the three other copies cross, with probability \(q^3\).
+Otherwise the sampled copy is incident to \(b\). Its inner endpoint
+is accessible via the companion copy, with probability \(q\), and
+\(b\) is accessible via the other branch, with probability \(q^2\).
+These are independent. The probabilities of two and one accessible
+terminals in this latter case are \(q^3\) and
+\(q+q^2-2q^3\), respectively. Averaging gives the second row since
+\(1+q+q^2-3q^3=(1-q)(1+2q+3q^2)\).
+\end{proof}
+
+\section{Convergence in the critical window}\label{sec:s4935}
+
+\leavevmode\phantomsection\label{def:d11}Let \(\rho\) be the Perron eigenvalue of the strictly positive matrix
+\(M(s)\), and set \(Q(q)=M(q)/\rho\) and \(P=Q(s)\).
+\leavevmode\phantomsection\label{def:d12}Write \(v>0\) for a right Perron vector and \(\Pi\) for the
+Perron projection of \(P\). By Perron--Frobenius, \(P^k\to\Pi\) and
+\(\Pi u>0\) entrywise. Indeed, the other eigenvalue of the normalized positive two-by-two matrix has absolute value less than one by the quadratic formula. \phantomsection\label{def:d13}The projection onto the eigenvalue one is $v w^{\mathsf T}/(w^{\mathsf T}v)$ for a positive left eigenvector $w^{\mathsf T}$. \phantomsection\label{def:d14}If \(e_1=(1,0)^{\mathsf T}\), the critical
+recursion gives
+\[
+ \rho^{-k}A_k(s)=e_1^{\mathsf T}P^k u\longrightarrow
+ e_1^{\mathsf T}\Pi u>0.
+\]
+Consequently \(\alpha=-\log\rho/\log 2\) and
+\(2^{\alpha k}=\rho^{-k}\).
+
+The factorization \(f(p)-p=p(1-p)(p^2+p-1)\) gives
+\(s=(\sqrt5-1)/2\) and \(\zeta=4s^2>1\).
+The map \(f\) is increasing on \([s,1]\) and maps this interval
+into itself. Since \(f''(q)=4-12q^2<0\) there, its Lipschitz
+constant is at most \(\zeta\).
+\leavevmode\phantomsection\label{def:d15}Fix \(\lambda>0\) and consider \(k\) large enough that
+\(s+\lambda\zeta^{-k}<1\). Put
+\(q_{k,j}=f^j(s+\lambda\zeta^{-k})\) for \(0\le j\le k\). Then
+\begin{equation}\label{eq:orbitbound}
+ 0\le q_{k,j}-s\le\lambda\zeta^{j-k}.
+\end{equation}
+\leavevmode\phantomsection\label{def:d16}For each \(t\ge0\) the limit
+\[
+ g(t)=\lim_{n\to\infty} f^n(s+t\zeta^{-n})
+\]
+exists. In fact the sequence is defined for all large \(n\),
+is bounded below by \(s\), and is nonincreasing by
+\(f(s+t\zeta^{-n-1})\le s+t\zeta^{-n}\) and monotonicity of \(f\).
+\leavevmode\phantomsection\label{def:d17}For each fixed integer \(m\ge1\),
+\begin{equation}\label{eq:orbitlimit}
+ q_{k,k-m}\longrightarrow g(\lambda\zeta^{-m}).
+\end{equation}
+
+\leavevmode\phantomsection\label{def:d18}Use the vector norm \(\|z\|_v=\max_{i\in\{1,2\}} |z_i|/v_i\)
+and its induced matrix norm, denoted by the same symbol. It gives
+\(\|P\|_v=1\) because \(P\) is nonnegative and \(Pv=v\).
+\leavevmode\phantomsection\label{def:d19}For a finite \(C>0\), polynomial dependence gives
+\(\|Q(q)-P\|_v\le C|q-s|\) on \([s,1]\). \phantomsection\label{def:d20}Set \(Q_{k,j}=Q(q_{k,j})\).
+Every consecutive subproduct of \(Q_{k,k-1}\cdots Q_{k,0}\)
+has norm at most
+\begin{equation}\label{eq:uniform}
+ H=\exp\bigl(C\lambda/(\zeta-1)\bigr),
+\end{equation}
+by \(\|Q_{k,j}\|_v\le 1+C\lambda\zeta^{j-k}\) and
+\(\sum_{j=0}^{k-1}\zeta^{j-k}\le1/(\zeta-1)\).
+
+\leavevmode\phantomsection\label{def:d21}Set \(W_k=Q_{k,k-1}\cdots Q_{k,0}\), with indices decreasing
+from left to right. With empty products equal to the identity \(I\),
+\begin{equation}\label{eq:telescoping}
+ W_k=P^k+\sum_{m=1}^k
+ \bigl(Q_{k,k-1}\cdots Q_{k,k-m+1}\bigr)
+ (Q_{k,k-m}-P)P^{k-m}.
+\end{equation}
+Each summand has norm at most \(HC\lambda\zeta^{-m}\).
+\leavevmode\phantomsection\label{def:d22}For fixed \(m\), put \(L_m=Q(g(\lambda\zeta^{-m}))\).
+Equations~\eqref{eq:orbitlimit} and \eqref{eq:telescoping} and
+the Perron convergence give
+\[
+ W_k\longrightarrow
+ \left[I+\sum_{m=1}^{\infty}L_1\cdots L_{m-1}(L_m-P)\right]\Pi .
+\]
+Indeed the summands converge for each \(m\) and the
+geometric bound is summable independently of \(k\).
+The recursion gives \(\rho^{-k}A_k(s+\lambda\zeta^{-k})
+=e_1^{\mathsf T}W_k u\), so the displayed matrix limit
+gives a finite \(\eta(\lambda)\). Coupling percolation by using
+the same independent uniform random variable on each edge at both
+parameters gives
+\(A_k(s+\lambda\zeta^{-k})\ge A_k(s)\).
+Taking limits yields \(\eta(\lambda)\ge e_1^{\mathsf T}\Pi u>0\),
+which proves Theorem~\ref{thm:main}.
+
+\paragraph{Critical normalization.}
+Using \(s^2=1-s\), the trace and determinant of \(4M(s)\) are
+\(8s^2+2\) and \(16s^2-8s^4\). Thus
+\[
+ 4\rho=7-2\sqrt5+\sqrt{73-32\sqrt5}
+       =3.730288\ldots ,
+\]
+as in Levitan~\cite[eq.~(10)]{Levitan} and
+Neroli~\cite[Example~2.22]{Neroli}.
+\leavevmode\phantomsection\label{def:d23}For the offspring matrix \(E\) displayed immediately before
+Theorem~3.3 in the November 2009 version of
+Hambly and Kumagai~\cite{HK}, expansion gives
+\[
+ \det(wI-E)=(w-4s^2)
+       \bigl(w^2-(8s^2+2)w+16s^2-8s^4\bigr).
+\]
+In particular, the linear coefficient in the cubic is
+\(120-48\sqrt5\), correcting the displayed value \(36\sqrt5-68\).
+The Perron root of \(E\) is \(4\rho\).
+
+\section{Open problems}\label{sec:s8908}
+For which other seed graphs does the scaled one-arm probability converge? The proof uses the symmetry interchanging the two marks and strict positivity of the critical transfer. Can reducible transfer systems give different limits along different subsequences?
+
+
+\section*{Code and data availability}
+\par\begingroup\raggedright The source of this paper and the program \texttt{code/check\_scaling.py} will be available at \url{https://github.com/yspennstate/diamond-one-arm-limit}. No data set is used. The program enumerates bond configurations on small diamonds and iterates the recursions numerically. All limit estimates are analytic. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.\par\endgroup
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+OpenAI Codex contributed the mathematical arguments, the first draft and the final text. The proofs have no formal certification.
+
+The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{ABMT}
+C.~Alves, R.~Baldasso, C.~G.~Moreira and A.~Teixeira,
+\emph{Percolation on hierarchical lattices},
+\href{https://arxiv.org/abs/2606.11503}{arXiv:2606.11503v1},
+2026.
+
+\bibitem{HK}
+B.~M.~Hambly and T.~Kumagai,
+\href{https://t-kumagai.w.waseda.jp/diamd.pdf}
+{\emph{Diffusion on the scaling limit of the critical percolation cluster
+in the diamond hierarchical lattice}},
+Commun. Math. Phys. \textbf{295} (2010), 29--69.
+
+\bibitem{Levitan}
+A.~Levitan,
+\emph{Renormalization group approach to percolation in hierarchical lattices},
+\href{https://arxiv.org/abs/2202.09436}{arXiv:2202.09436},
+2022.
+
+\bibitem{Neroli}
+Z.~Neroli,
+\emph{Iterated graph systems (II): Bernoulli percolation and
+critical-exponent universality classes on hierarchical lattices},
+\href{https://arxiv.org/abs/2610.10469}{arXiv:2610.10469v1}, 2026.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{sec:notation}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.245\linewidth}>{\raggedright\arraybackslash}p{.505\linewidth}cc@{}}
+\toprule
+Symbol or convention & Meaning & Section & Definition\\
+\midrule
+\endhead
+$G_0,a,b$ & Initial edge and the two outer marks. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d1]{p.~\pageref*{def:d1}}}\\[4pt]
+$G_k,k$ & Diamond hierarchy and replacement depth. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d2]{p.~\pageref*{def:d2}}}\\[4pt]
+$p,A_k(p)$ & Bond probability and probability that either endpoint reaches an outer mark. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d3]{p.~\pageref*{def:d3}}}\\[4pt]
+$f,s,\zeta$ & Crossing map, interior fixed point and derivative at that point. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d4]{p.~\pageref*{def:d4}}}\\[4pt]
+$\alpha,\log$ & Critical decay exponent and natural logarithm. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d5]{p.~\pageref*{def:d5}}}\\[4pt]
+$\lambda,\eta(\lambda)$ & Positive window parameter and limiting amplitude. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d6]{p.~\pageref*{def:d6}}}\\[4pt]
+$B_k(p)$ & Probability of reaching the first mark from the sampled edge. & \hyperref[sec:s2244]{\S\ref*{sec:s2244}} & \mbox{\hyperref[def:d7]{p.~\pageref*{def:d7}}}\\[4pt]
+$x_k,u$ & Column of attachment probabilities and its initial value. & \hyperref[sec:s2244]{\S\ref*{sec:s2244}} & \mbox{\hyperref[def:d8]{p.~\pageref*{def:d8}}}\\[4pt]
+$f^j,j,M(q)$ & Iterated crossing map, copy depth and attachment transfer matrix. & \hyperref[sec:s2244]{\S\ref*{sec:s2244}} & \mbox{\hyperref[def:d9]{p.~\pageref*{def:d9}}}\\[4pt]
+$q$ & Probability of crossing a copy. & \hyperref[sec:s2244]{\S\ref*{sec:s2244}} & \mbox{\hyperref[def:d10]{p.~\pageref*{def:d10}}}\\[4pt]
+$\rho,Q(q),P$ & Critical Perron root, normalized transfer and its critical value. & \hyperref[sec:s4935]{\S\ref*{sec:s4935}} & \mbox{\hyperref[def:d11]{p.~\pageref*{def:d11}}}\\[4pt]
+$v,\Pi$ & Positive right eigenvector and Perron projection. & \hyperref[sec:s4935]{\S\ref*{sec:s4935}} & \mbox{\hyperref[def:d12]{p.~\pageref*{def:d12}}}\\[4pt]
+$w^{\mathsf T}$ & Positive left eigenvector written as a row. & \hyperref[sec:s4935]{\S\ref*{sec:s4935}} & \mbox{\hyperref[def:d13]{p.~\pageref*{def:d13}}}\\[4pt]
+$e_1$ & First coordinate vector. & \hyperref[sec:s4935]{\S\ref*{sec:s4935}} & \mbox{\hyperref[def:d14]{p.~\pageref*{def:d14}}}\\[4pt]
+$q_{k,j}$ & Coarse crossing probability at depth $j$ in the window of depth $k$. & \hyperref[sec:s4935]{\S\ref*{sec:s4935}} & \mbox{\hyperref[def:d15]{p.~\pageref*{def:d15}}}\\[4pt]
+$g(t),t,n$ & Limit of iterated crossings, argument and iteration depth. & \hyperref[sec:s4935]{\S\ref*{sec:s4935}} & \mbox{\hyperref[def:d16]{p.~\pageref*{def:d16}}}\\[4pt]
+$m$ & Offset from the last scale. & \hyperref[sec:s4935]{\S\ref*{sec:s4935}} & \mbox{\hyperref[def:d17]{p.~\pageref*{def:d17}}}\\[4pt]
+$\Vert z\Vert_v,z$ & Weighted maximum norm of a vector and induced matrix norm. & \hyperref[sec:s4935]{\S\ref*{sec:s4935}} & \mbox{\hyperref[def:d18]{p.~\pageref*{def:d18}}}\\[4pt]
+$C$ & Lipschitz bound for normalized transfer matrices. & \hyperref[sec:s4935]{\S\ref*{sec:s4935}} & \mbox{\hyperref[def:d19]{p.~\pageref*{def:d19}}}\\[4pt]
+$Q_{k,j},H$ & Normalized factors and uniform bound for consecutive products. & \hyperref[sec:s4935]{\S\ref*{sec:s4935}} & \mbox{\hyperref[def:d20]{p.~\pageref*{def:d20}}}\\[4pt]
+$W_k,I$ & Full normalized product and identity matrix. & \hyperref[sec:s4935]{\S\ref*{sec:s4935}} & \mbox{\hyperref[def:d21]{p.~\pageref*{def:d21}}}\\[4pt]
+$L_m$ & Limit factor at fixed offset. & \hyperref[sec:s4935]{\S\ref*{sec:s4935}} & \mbox{\hyperref[def:d22]{p.~\pageref*{def:d22}}}\\[4pt]
+$E,w$ & Offspring matrix of Hambly and Kumagai and polynomial variable. & \hyperref[sec:s4935]{\S\ref*{sec:s4935}} & \mbox{\hyperref[def:d23]{p.~\pageref*{def:d23}}}\\[4pt]
+\bottomrule
+\end{longtable}
+\end{document}
